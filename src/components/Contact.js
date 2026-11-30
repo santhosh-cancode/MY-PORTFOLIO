@@ -132,16 +132,19 @@ const Contact = () => {
                     onMouseEnter={() => setActiveTooltip(item.name)}
                     onMouseLeave={() => setActiveTooltip(null)}
                   >
-                    <a
+                    <motion.a
                       href={item.url}
                       target={item.isExternal ? "_blank" : undefined}
                       rel={item.isExternal ? "noopener noreferrer" : undefined}
                       className="simple-icon-btn"
                       aria-label={item.name}
                       style={{ '--brand-color': item.color }}
+                      whileHover={{ scale: 1.12, y: -3 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     >
                       {item.icon}
-                    </a>
+                    </motion.a>
                     <a
                       href={item.url}
                       target={item.isExternal ? "_blank" : undefined}
@@ -153,10 +156,16 @@ const Contact = () => {
 
                     {/* Tooltip on hover */}
                     {isHovered && (
-                      <div className="social-tooltip" role="tooltip">
+                      <motion.div 
+                        className="social-tooltip" 
+                        role="tooltip"
+                        initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.18 }}
+                      >
                         <span className="tooltip-action">{item.name}</span>
                         <span className="tooltip-url">{item.label}</span>
-                      </div>
+                      </motion.div>
                     )}
                   </div>
                 );

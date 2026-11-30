@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   IconHome,
   IconUser,
@@ -49,8 +50,18 @@ const Navbar = () => {
     { name: 'Contact', href: '#contact', id: 'contact', icon: <IconMail size={18} /> },
   ];
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   return (
     <>
+      {/* Top Scroll Progress Bar */}
+      <motion.div className="scroll-progress-bar" style={{ scaleX }} />
+
       {/* Top Desktop Navigation Bar */}
       <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="nav-container">

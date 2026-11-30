@@ -64,32 +64,44 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.0, duration: 0.8 }}
         >
-          <a href="#projects" className="btn btn-primary">
+          <motion.a 
+            href="#projects" 
+            className="btn btn-primary"
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          >
             <IconFolder size={18} className="btn-icon" />
             <span>View Projects</span>
-          </a>
+          </motion.a>
 
-          <button
+          <motion.button
             onClick={handleResumeClick}
             className="btn btn-secondary btn-resume"
             title="Download Resume (Updated PDF upload coming soon)"
             aria-label="Download Resume"
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
             <IconDownload size={18} className="btn-icon" />
             <span>Download Resume</span>
-          </button>
+          </motion.button>
 
-          <a 
+          <motion.a 
             href="https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com" 
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline"
             title="Open Gmail to email santhoshsakthivel2705@gmail.com"
             aria-label="Send an email to santhoshsakthivel2705@gmail.com via Gmail"
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
             <IconMail size={18} className="btn-icon" />
             <span>Email Me</span>
-          </a>
+          </motion.a>
         </motion.div>
       </motion.div>
 

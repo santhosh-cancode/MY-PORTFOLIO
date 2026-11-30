@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   IconGitHub,
   IconLinkedIn,
@@ -47,7 +48,7 @@ const Footer = () => {
           {/* Official Social Brand Icons matching Contact section design */}
           <div className="footer-social-icons">
             {footerSocials.map((item) => (
-              <a
+              <motion.a
                 key={item.name}
                 href={item.url}
                 target={item.url.startsWith('http') ? "_blank" : undefined}
@@ -56,22 +57,28 @@ const Footer = () => {
                 title={item.name}
                 aria-label={item.name}
                 style={{ '--social-color': item.color }}
+                whileHover={{ scale: 1.15, y: -2 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 {item.icon}
-              </a>
+              </motion.a>
             ))}
           </div>
 
           <div className="footer-actions">
-            <button
+            <motion.button
               onClick={scrollToTop}
               className="back-to-top-btn"
               title="Back to Top"
               aria-label="Back to top"
+              whileHover={{ y: -3, scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
               <IconArrowUp size={18} />
               <span>Back to Top</span>
-            </button>
+            </motion.button>
           </div>
         </div>
 

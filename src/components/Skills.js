@@ -87,20 +87,33 @@ const Skills = () => {
         </motion.div>
 
         <div className="skills-simple-list">
-          {skillCategories.map((group) => (
-            <div key={group.category} className="skill-simple-group">
+          {skillCategories.map((group, groupIdx) => (
+            <motion.div 
+              key={group.category} 
+              className="skill-simple-group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: groupIdx * 0.1 }}
+            >
               <h3 className="simple-group-title">{group.category}</h3>
               <div className="skills-flat-grid">
-                {group.skills.map((skill) => {
+                {group.skills.map((skill, skillIdx) => {
                   const isHovered = activeTooltip === skill.name;
                   return (
-                    <div
+                    <motion.div
                       key={skill.name}
                       className="skill-flat-item"
                       onMouseEnter={() => setActiveTooltip(skill.name)}
                       onMouseLeave={() => setActiveTooltip(null)}
                       tabIndex="0"
                       aria-label={skill.name}
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: skillIdx * 0.04 }}
+                      whileHover={{ y: -5, scale: 1.05 }}
+                      whileTap={{ scale: 0.96 }}
                     >
                       <div className="skill-flat-icon">
                         {skill.icon}
@@ -109,16 +122,22 @@ const Skills = () => {
 
                       {/* Tooltip on hover */}
                       {isHovered && (
-                        <div className="skill-tooltip" role="tooltip">
+                        <motion.div 
+                          className="skill-tooltip" 
+                          role="tooltip"
+                          initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ duration: 0.18 }}
+                        >
                           <div className="tooltip-title">{skill.name}</div>
                           <div className="tooltip-info">{skill.level}</div>
-                        </div>
+                        </motion.div>
                       )}
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

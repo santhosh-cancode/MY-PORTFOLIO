@@ -127,13 +127,17 @@ const Projects = () => {
             <motion.div
               key={project.id}
               className="simple-live-card"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.15 }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
+              whileHover={{ y: -6 }}
             >
               <div className="live-card-top">
-                <span className="simple-live-badge">● {project.badge}</span>
+                <span className="simple-live-badge">
+                  <span className="live-badge-dot"></span>
+                  <span>{project.badge}</span>
+                </span>
                 <span className="live-domain-text">{project.url.replace('https://', '').replace(/\/$/, '')}</span>
               </div>
 
@@ -181,10 +185,11 @@ const Projects = () => {
             <motion.div
               key={item.id}
               className="simple-other-card"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.05 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              whileHover={{ y: -5 }}
             >
               <div className="other-card-header">
                 <span className="other-category-label">{item.category}</span>

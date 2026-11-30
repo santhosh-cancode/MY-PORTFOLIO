@@ -44,10 +44,10 @@ const Education = () => {
             <motion.div
               key={item.id}
               className="simple-timeline-item"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.15 }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
             >
               <div className="simple-timeline-marker">
                 <span className="timeline-circle"></span>
