@@ -79,9 +79,16 @@ const Hero = () => {
             <span>Download Resume</span>
           </button>
 
-          <a href="#contact" className="btn btn-outline">
+          <a 
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+            title="Open Gmail to email santhoshsakthivel2705@gmail.com"
+            aria-label="Send an email to santhoshsakthivel2705@gmail.com via Gmail"
+          >
             <IconMail size={18} className="btn-icon" />
-            <span>Contact Me</span>
+            <span>Email Me</span>
           </a>
         </motion.div>
       </motion.div>

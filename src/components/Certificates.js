@@ -1,8 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { IconExternalLink } from './Icons';
+import { IconExternalLink, IconChevronLeft, IconChevronRight } from './Icons';
 
-// The 6 authentic certificate images
+// The 7 authentic certificates
 const certificates = [
   {
     id: 1,
@@ -41,8 +41,11 @@ const certificates = [
   }
 ];
 
-// Pure Image 3D Parallax Tilt Card
-const ParallaxImageCard = ({ cert, onSelect }) => {
+// Single list of authentic certificates (no duplicates)
+const carouselItems = certificates;
+
+// Pure Image Card with 3D Parallax Tilt
+const ParallaxCard = ({ cert, onSelect }) => {
   const cardRef = useRef(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
@@ -53,20 +56,18 @@ const ParallaxImageCard = ({ cert, onSelect }) => {
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    // Smooth 3D tilt calculation
-    const rotX = ((y - centerY) / centerY) * -12;
-    const rotY = ((x - centerX) / centerX) * 12;
+    const rotX = ((y - centerY) / centerY) * -10;
+    const rotY = ((x - centerX) / centerX) * 10;
 
     setRotateX(rotX);
     setRotateY(rotY);
     setGlarePos({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.28
+      opacity: 0.25
     });
   };
 
@@ -79,7 +80,7 @@ const ParallaxImageCard = ({ cert, onSelect }) => {
   return (
     <motion.div
       ref={cardRef}
-      className="parallax-img-card"
+      className="carousel-cert-card"
       onClick={() => onSelect(cert)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -88,33 +89,34 @@ const ParallaxImageCard = ({ cert, onSelect }) => {
         rotateY,
         transformPerspective: 1000
       }}
-      transition={{ type: "spring", stiffness: 350, damping: 25 }}
+      transition={{ type: "spring", stiffness: 320, damping: 25 }}
       whileHover={{ scale: 1.03 }}
       tabIndex="0"
       aria-label={`View ${cert.title}`}
     >
-      {/* Glare Sheen Reflection */}
+      {/* Glare Sheen Layer */}
       <div
-        className="parallax-img-glare"
+        className="carousel-cert-glare"
         style={{
           background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.7) 0%, transparent 60%)`,
           opacity: glarePos.opacity
         }}
       />
 
-      {/* Pure Certificate Image */}
+      {/* Certificate Image */}
       <img
         src={cert.file}
         alt={cert.title}
-        className="parallax-cert-img"
+        className="carousel-cert-img"
         loading="lazy"
+        draggable="false"
       />
 
-      {/* Minimal Hover Overlay */}
-      <div className="parallax-img-overlay">
-        <span className="overlay-title">{cert.title}</span>
-        <span className="overlay-action">
-          <span>Click to Enlarge</span>
+      {/* Hover Overlay */}
+      <div className="carousel-cert-overlay">
+        <span className="overlay-cert-title">{cert.title}</span>
+        <span className="overlay-cert-btn">
+          <span>Click to Open</span>
           <IconExternalLink size={14} />
         </span>
       </div>
@@ -123,7 +125,67 @@ const ParallaxImageCard = ({ cert, onSelect }) => {
 };
 
 const Certificates = () => {
-  const [selectedCert, setSelectedCert] = useState(null);
+  const scrollRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+
+  // Smooth horizontal movement with pause on hover
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    let animId;
+    let lastTime = performance.now();
+
+    const step = (time) => {
+      const delta = (time - lastTime) / 1000;
+      lastTime = time;
+
+      if (!isPaused && el) {
+        // Continuous scroll speed
+        el.scrollLeft += delta * 35;
+
+        // When reaching end of scroll, wrap back to start
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        if (maxScroll > 10 && el.scrollLeft >= maxScroll - 1) {
+          el.scrollLeft = 0;
+        }
+      }
+
+      animId = requestAnimationFrame(step);
+    };
+
+    animId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animId);
+  }, [isPaused]);
+
+  // Left & Right manual navigation buttons
+  const handleScroll = (direction) => {
+    if (!scrollRef.current) return;
+    const scrollAmount = 400;
+    scrollRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    });
+  };
+
+  // Lightbox navigation
+  const openModal = (cert) => {
+    const idx = certificates.findIndex((c) => c.id === cert.id);
+    setSelectedIndex(idx !== -1 ? idx : 0);
+  };
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    setSelectedIndex((prev) => (prev > 0 ? prev - 1 : certificates.length - 1));
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    setSelectedIndex((prev) => (prev < certificates.length - 1 ? prev + 1 : 0));
+  };
+
+  const activeCert = selectedIndex !== null ? certificates[selectedIndex] : null;
 
   return (
     <section className="certificates-section" id="certificates">
@@ -140,27 +202,54 @@ const Certificates = () => {
           <div className="underline"></div>
         </motion.div>
 
-        {/* Pure Image Parallax Grid */}
-        <div className="parallax-images-grid">
-          {certificates.map((cert) => (
-            <ParallaxImageCard
-              key={cert.id}
-              cert={cert}
-              onSelect={(item) => setSelectedCert(item)}
-            />
-          ))}
+        {/* Parallax Moving Slider Wrapper */}
+        <div
+          className="carousel-main-container"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          {/* Left Arrow Button */}
+          <button
+            onClick={() => handleScroll('left')}
+            className="carousel-nav-btn btn-prev"
+            aria-label="Scroll left"
+            title="Scroll left"
+          >
+            <IconChevronLeft size={22} />
+          </button>
+
+          {/* Scrolling Track */}
+          <div className="carousel-scroll-track" ref={scrollRef}>
+            {carouselItems.map((cert) => (
+              <ParallaxCard
+                key={cert.id}
+                cert={cert}
+                onSelect={openModal}
+              />
+            ))}
+          </div>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={() => handleScroll('right')}
+            className="carousel-nav-btn btn-next"
+            aria-label="Scroll right"
+            title="Scroll right"
+          >
+            <IconChevronRight size={22} />
+          </button>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal with Next / Prev support */}
       <AnimatePresence>
-        {selectedCert && (
+        {activeCert && (
           <motion.div
             className="cert-lightbox-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedCert(null)}
+            onClick={() => setSelectedIndex(null)}
           >
             <motion.div
               className="cert-lightbox-container"
@@ -170,10 +259,10 @@ const Certificates = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="cert-lightbox-header">
-                <span className="cert-lightbox-title">{selectedCert.title}</span>
+                <span className="cert-lightbox-title">{activeCert.title}</span>
                 <button
                   className="cert-lightbox-close"
-                  onClick={() => setSelectedCert(null)}
+                  onClick={() => setSelectedIndex(null)}
                   aria-label="Close"
                 >
                   ✕
@@ -181,16 +270,39 @@ const Certificates = () => {
               </div>
 
               <div className="cert-lightbox-image-wrap">
+                {/* Modal Previous Button */}
+                <button
+                  onClick={handlePrev}
+                  className="modal-arrow-btn modal-prev"
+                  aria-label="Previous certificate"
+                  title="Previous"
+                >
+                  <IconChevronLeft size={24} />
+                </button>
+
                 <img
-                  src={selectedCert.file}
-                  alt={selectedCert.title}
+                  src={activeCert.file}
+                  alt={activeCert.title}
                   className="cert-lightbox-img"
                 />
+
+                {/* Modal Next Button */}
+                <button
+                  onClick={handleNext}
+                  className="modal-arrow-btn modal-next"
+                  aria-label="Next certificate"
+                  title="Next"
+                >
+                  <IconChevronRight size={24} />
+                </button>
               </div>
 
               <div className="cert-lightbox-footer">
+                <span className="modal-counter">
+                  {selectedIndex + 1} / {certificates.length}
+                </span>
                 <a
-                  href={selectedCert.file}
+                  href={activeCert.file}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary btn-lightbox-open"

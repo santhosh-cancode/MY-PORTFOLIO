@@ -34,30 +34,9 @@ const About = () => {
             <p>
               I am deeply interested in exploring modern technologies, modern web standards, and developer platforms. I am currently continuously improving my technical depth and communication skills to contribute effectively to software engineering teams.
             </p>
-          </div>
-
-          <div className="about-simple-highlights">
-            <div className="simple-highlight-row">
-              <span className="highlight-dot"></span>
-              <div>
-                <h4>Master of Computer Applications (MCA)</h4>
-                <p>Advanced foundation in full-stack web architectures and software engineering.</p>
-              </div>
-            </div>
-            <div className="simple-highlight-row">
-              <span className="highlight-dot"></span>
-              <div>
-                <h4>Live Web Application Experience</h4>
-                <p>Delivered production client websites with responsive design and custom domains.</p>
-              </div>
-            </div>
-            <div className="simple-highlight-row">
-              <span className="highlight-dot"></span>
-              <div>
-                <h4>React.js & Python Specialist</h4>
-                <p>Practical integration of dynamic user interfaces with Python backends and databases.</p>
-              </div>
-            </div>
+            <p>
+              I also prepare technical documentation, project workflows, software requirement specifications (SRS), and structured reports using <strong>Google Docs</strong> and modern productivity tools.
+            </p>
           </div>
         </motion.div>
       </div>

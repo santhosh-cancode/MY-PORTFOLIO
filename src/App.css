@@ -368,7 +368,7 @@ section {
 }
 
 .about-bio-text {
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
 }
 
 .about-bio-text .lead-text {
@@ -383,6 +383,10 @@ section {
   color: var(--text-secondary);
   margin-bottom: 1.2rem;
   line-height: 1.75;
+}
+
+.about-bio-text p:last-child {
+  margin-bottom: 0;
 }
 
 .about-simple-highlights {
@@ -643,16 +647,34 @@ section {
   color: var(--text-secondary);
 }
 
-/* Certificates Section - Pure Image Parallax Showcase */
-.parallax-images-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2.2rem;
-  max-width: 1040px;
+/* Certificates Section - Horizontal Parallax Moving Showcase */
+.carousel-main-container {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
 }
 
-.parallax-img-card {
+.carousel-scroll-track {
+  display: flex;
+  gap: 1.8rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 1.5rem 0.5rem;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-scroll-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-cert-card {
+  flex: 0 0 350px;
+  height: 245px;
   position: relative;
   border-radius: 12px;
   overflow: hidden;
@@ -661,30 +683,29 @@ section {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   cursor: pointer;
   transform-style: preserve-3d;
-  aspect-ratio: 16 / 11;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.parallax-img-card:hover {
+.carousel-cert-card:hover {
   border-color: var(--primary);
-  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.parallax-cert-img {
+.carousel-cert-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #ffffff;
-  padding: 6px;
+  padding: 8px;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.parallax-img-glare {
+.carousel-cert-glare {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -693,7 +714,7 @@ section {
   transition: opacity 0.2s ease;
 }
 
-.parallax-img-overlay {
+.carousel-cert-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.85) 100%);
@@ -706,25 +727,60 @@ section {
   z-index: 4;
 }
 
-.parallax-img-card:hover .parallax-img-overlay {
+.carousel-cert-card:hover .carousel-cert-overlay {
   opacity: 1;
 }
 
-.overlay-title {
+.overlay-cert-title {
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
   line-height: 1.35;
 }
 
-.overlay-action {
+.overlay-cert-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   color: #93c5fd;
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+/* Navigation Arrow Buttons */
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.carousel-nav-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-nav-btn.btn-prev {
+  left: -22px;
+}
+
+.carousel-nav-btn.btn-next {
+  right: -22px;
 }
 
 /* Lightbox Modal */
@@ -751,6 +807,7 @@ section {
   flex-direction: column;
   overflow: hidden;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  position: relative;
 }
 
 .cert-lightbox-header {
@@ -762,9 +819,10 @@ section {
 }
 
 .cert-lightbox-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
+  padding-right: 1rem;
 }
 
 .cert-lightbox-close {
@@ -788,13 +846,14 @@ section {
 }
 
 .cert-lightbox-image-wrap {
-  padding: 1rem;
+  padding: 1.2rem;
   background: #f8fafc;
   overflow-y: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   max-height: 72vh;
+  position: relative;
 }
 
 .cert-lightbox-img {
@@ -805,16 +864,75 @@ section {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
+.modal-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: var(--transition);
+}
+
+.modal-arrow-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.modal-prev {
+  left: 20px;
+}
+
+.modal-next {
+  right: 20px;
+}
+
 .cert-lightbox-footer {
   padding: 0.8rem 1.4rem;
   border-top: 1px solid var(--border-light);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .btn-lightbox-open {
   padding: 0.55rem 1.2rem;
   font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .carousel-cert-card {
+    flex: 0 0 280px;
+    height: 200px;
+  }
+  .carousel-nav-btn.btn-prev {
+    left: 4px;
+  }
+  .carousel-nav-btn.btn-next {
+    right: 4px;
+  }
+  .modal-prev {
+    left: 8px;
+  }
+  .modal-next {
+    right: 8px;
+  }
 }
 
 /* Projects - Simple & Clean */
@@ -1008,6 +1126,14 @@ section {
 .contact-info-icon {
   color: var(--primary);
   margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.contact-info-icon:hover {
+  transform: scale(1.1);
 }
 
 .contact-info-label {
@@ -1089,10 +1215,20 @@ section {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+.simple-btn-title-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.simple-btn-title-link:hover .simple-btn-title {
+  color: var(--primary);
+}
+
 .simple-btn-title {
   font-size: 0.75rem;
   color: var(--text-muted);
   margin-top: 0.4rem;
+  transition: color 0.2s ease;
 }
 
 .social-tooltip {

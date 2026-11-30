@@ -15,7 +15,9 @@ import {
   IconGit,
   IconGitHub,
   IconVSCode,
-  IconAntigravity
+  IconAntigravity,
+  IconGoogleDocs,
+  IconGoogleSheets
 } from './Icons';
 
 const skillCategories = [
@@ -57,6 +59,8 @@ const skillCategories = [
       { name: "GitHub", icon: <IconGitHub size={38} />, color: "#181717", level: "Repositories & Collaboration" },
       { name: "VS Code", icon: <IconVSCode size={38} />, color: "#007ACC", level: "Code Editor & Extensions" },
       { name: "Antigravity", icon: <IconAntigravity size={38} />, color: "#4285F4", level: "Agentic AI Developer Platform" },
+      { name: "Google Docs", icon: <IconGoogleDocs size={38} />, color: "#4285F4", level: "Technical Documentation & Project Specs" },
+      { name: "Google Sheets", icon: <IconGoogleSheets size={38} />, color: "#0F9D58", level: "Spreadsheets, Data Tracking & Analysis" },
     ]
   }
 ];

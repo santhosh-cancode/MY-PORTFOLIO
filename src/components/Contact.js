@@ -28,11 +28,11 @@ const socialLinks = [
   },
   {
     name: "Email",
-    url: "mailto:santhoshsakthivel2705@gmail.com",
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com",
     icon: <IconMail size={22} />,
     color: "#EA4335",
     label: "santhoshsakthivel2705@gmail.com",
-    isExternal: false
+    isExternal: true
   },
   {
     name: "Portfolio",
@@ -74,10 +74,25 @@ const Contact = () => {
           {/* Direct Contact Info */}
           <div className="simple-contact-info">
             <div className="contact-info-row">
-              <span className="contact-info-icon"><IconMail size={20} /></span>
+              <a 
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-info-icon"
+                title="Open Gmail to email santhoshsakthivel2705@gmail.com"
+                aria-label="Send an email to santhoshsakthivel2705@gmail.com via Gmail"
+              >
+                <IconMail size={20} />
+              </a>
               <div>
                 <span className="contact-info-label">Email</span>
-                <a href="mailto:santhoshsakthivel2705@gmail.com" className="contact-info-value">
+                <a 
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-info-value"
+                  title="Open Gmail to email santhoshsakthivel2705@gmail.com"
+                >
                   santhoshsakthivel2705@gmail.com
                 </a>
               </div>
@@ -127,7 +142,14 @@ const Contact = () => {
                     >
                       {item.icon}
                     </a>
-                    <span className="simple-btn-title">{item.name}</span>
+                    <a
+                      href={item.url}
+                      target={item.isExternal ? "_blank" : undefined}
+                      rel={item.isExternal ? "noopener noreferrer" : undefined}
+                      className="simple-btn-title-link"
+                    >
+                      <span className="simple-btn-title">{item.name}</span>
+                    </a>
 
                     {/* Tooltip on hover */}
                     {isHovered && (

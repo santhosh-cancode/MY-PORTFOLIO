@@ -29,7 +29,7 @@ const Footer = () => {
     },
     {
       name: "Email",
-      url: "mailto:santhoshsakthivel2705@gmail.com",
+      url: "https://mail.google.com/mail/?view=cm&fs=1&to=santhoshsakthivel2705@gmail.com",
       icon: <IconMail size={18} />,
       color: "#EA4335"
     }

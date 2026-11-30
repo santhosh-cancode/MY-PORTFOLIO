@@ -76,10 +76,16 @@ export const IconMySQL = ({ size = 28, className = "" }) => (
   </svg>
 );
 
+// Official Amazon Web Services (AWS) Vector Logo
 export const IconAWS = ({ size = 28, className = "" }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M6.5 9.2C6.5 8.3 7 7.7 8.1 7.7C8.9 7.7 9.8 8 10.4 8.5L10.9 7.2C10.2 6.6 9.1 6.3 8 6.3C5.9 6.3 4.8 7.6 4.8 9.4C4.8 11.8 6.7 12.3 8.1 12.8C9.5 13.3 9.8 13.8 9.8 14.5C9.8 15.4 9 16 8 16C6.9 16 5.8 15.4 5.2 14.8L4.6 16.1C5.4 16.9 6.6 17.4 8 17.4C10.3 17.4 11.6 16.1 11.6 14.3C11.6 11.8 9.7 11.3 8.3 10.8C6.9 10.3 6.5 9.9 6.5 9.2ZM13.8 6.5L11.5 17.2H13.2L14.4 11.2L15.6 17.2H17.2L19.5 6.5H17.8L16.4 13.6L15.2 6.5H13.8ZM3.5 19.5C7.2 21.8 13 22.2 18.8 19.8L19.2 20.7C13 23.3 6.8 22.8 2.8 20.3L3.5 19.5ZM19.2 18.6L20.8 19.8L18.8 20.8L19.2 18.6Z" fill="#FF9900" />
-    <path d="M2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22" stroke="#232F3E" strokeWidth="0.5" />
+  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className}>
+    {/* AWS Letters */}
+    <path d="M15.4 23.9c-.8.7-1.9 1.1-3.2 1.1-2.4 0-4-1.5-4-3.8 0-2.8 2.3-4.1 5.3-4.1.8 0 1.4.1 1.9.2v6.6zm3.2-9.6c-.6-.2-1.6-.3-2.7-.3-3.1 0-5.7 1.1-7.1 3.2-1.1 1.6-1.5 3.5-1.5 5.7 0 4.3 3 6.9 7.2 6.9 1.6 0 3-.4 4.1-1.1v.7c0 1.4-.9 2.2-2.7 2.2-1.4 0-2.8-.5-3.8-1.4l-1.7 2.4c1.5 1.4 3.5 2.1 5.7 2.1 3.6 0 5.8-1.9 5.8-5.4V14.6l-3.3-.3z" fill="#232F3E" />
+    <path d="M26.8 14.5h-3.4l-4.4 15.6h3.4l1.1-4.4h5.6l1.1 4.4h3.6L29.5 14.5h-2.7zm-1.6 8.7l1.7-7.6 1.8 7.6h-3.5z" fill="#232F3E" />
+    <path d="M37.5 14.5h-3l2.5 15.6h3.2l2.3-10.7 2.4 10.7h3.2l2.6-15.6h-3.1l-1.5 10.7-2.3-10.7h-3l-2.2 10.7-1.7-10.7z" fill="#232F3E" />
+    {/* Signature AWS Orange Smile Arrow */}
+    <path d="M7.4 32.8c8.2 5.8 19.8 6.2 29.2 1l.7-.4.6 1c-9.8 5.5-22 5.1-30.8-.9l-.6-.4.9-.3z" fill="#FF9900" />
+    <path d="M38.2 30.8l-.4 3.9 3.4-1.9-3-2z" fill="#FF9900" />
   </svg>
 );
 
@@ -126,22 +132,60 @@ export const IconVSCode = ({ size = 28, className = "" }) => (
   </svg>
 );
 
-// Official Antigravity AI Logo (Google DeepMind / Antigravity Agentic Platform)
+// Official Google Antigravity AI Vector Logo (Google DeepMind Agentic Platform)
 export const IconAntigravity = ({ size = 28, className = "" }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className}>
     <defs>
-      <linearGradient id="antiGravGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <linearGradient id="agyBrandGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="#4285F4" />
-        <stop offset="35%" stopColor="#8AB4F8" />
-        <stop offset="70%" stopColor="#9C27B0" />
+        <stop offset="35%" stopColor="#1A73E8" />
+        <stop offset="70%" stopColor="#7B1FA2" />
+        <stop offset="100%" stopColor="#00BCD4" />
+      </linearGradient>
+      <linearGradient id="agyAccent" x1="10" y1="6" x2="22" y2="26" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#4285F4" />
+        <stop offset="50%" stopColor="#9C27B0" />
         <stop offset="100%" stopColor="#00E5FF" />
       </linearGradient>
     </defs>
-    {/* Antigravity floating orbital glyph & delta particle */}
-    <circle cx="12" cy="12" r="9.5" stroke="url(#antiGravGrad)" strokeWidth="1.8" strokeDasharray="50 8" />
-    <path d="M12 4L15.5 10.5H8.5L12 4Z" fill="url(#antiGravGrad)" />
-    <path d="M12 20L8.5 13.5H15.5L12 20Z" fill="url(#antiGravGrad)" opacity="0.85" />
-    <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+    {/* Antigravity Gravitational Ring */}
+    <circle cx="16" cy="16" r="13" stroke="url(#agyBrandGrad)" strokeWidth="2.2" strokeDasharray="56 12" strokeLinecap="round" />
+    {/* Inverted Floating Quantum Prism */}
+    <path d="M16 5.5L24 19.5H8L16 5.5Z" fill="url(#agyBrandGrad)" />
+    <path d="M16 26.5L10 16H22L16 26.5Z" fill="url(#agyAccent)" opacity="0.88" />
+    {/* Core Singularity */}
+    <circle cx="16" cy="16" r="3" fill="#FFFFFF" />
+    <circle cx="16" cy="16" r="1.6" fill="#1A73E8" />
+  </svg>
+);
+
+// Official Google Docs Vector Logo
+export const IconGoogleDocs = ({ size = 28, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+    {/* Main Page Body */}
+    <path d="M14.5 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V7.5L14.5 2Z" fill="#4285F4" />
+    {/* Folded Corner */}
+    <path d="M14.5 2V6.5C14.5 7.1 14.9 7.5 15.5 7.5H20L14.5 2Z" fill="#A1C2FA" />
+    {/* Document Text Lines */}
+    <rect x="7" y="11" width="10" height="1.6" rx="0.8" fill="#FFFFFF" />
+    <rect x="7" y="14" width="10" height="1.6" rx="0.8" fill="#FFFFFF" />
+    <rect x="7" y="17" width="6" height="1.6" rx="0.8" fill="#FFFFFF" />
+  </svg>
+);
+
+// Official Google Sheets Vector Logo
+export const IconGoogleSheets = ({ size = 28, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+    {/* Main Page Body */}
+    <path d="M14.5 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V7.5L14.5 2Z" fill="#0F9D58" />
+    {/* Folded Corner */}
+    <path d="M14.5 2V6.5C14.5 7.1 14.9 7.5 15.5 7.5H20L14.5 2Z" fill="#87CEAC" />
+    {/* Spreadsheet Grid */}
+    <rect x="7" y="10.5" width="10" height="8.5" rx="1" fill="#FFFFFF" />
+    <rect x="8" y="11.5" width="3.6" height="3" fill="#0F9D58" rx="0.3" />
+    <rect x="12.4" y="11.5" width="3.6" height="3" fill="#0F9D58" rx="0.3" />
+    <rect x="8" y="15.2" width="3.6" height="3" fill="#0F9D58" rx="0.3" />
+    <rect x="12.4" y="15.2" width="3.6" height="3" fill="#0F9D58" rx="0.3" />
   </svg>
 );
 
@@ -257,5 +301,17 @@ export const IconAward = ({ size = 20, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <circle cx="12" cy="8" r="6" />
     <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+  </svg>
+);
+
+export const IconChevronLeft = ({ size = 20, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="15 18 9 12 15 6" />
+  </svg>
+);
+
+export const IconChevronRight = ({ size = 20, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="9 18 15 12 9 6" />
   </svg>
 );
